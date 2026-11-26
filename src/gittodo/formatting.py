@@ -86,5 +86,7 @@ def location(path: str, line: int | None) -> str:
     return f"{name}:{line}" if line else name
 
 
-def join(*parts: str) -> str:
-    return " · ".join(p for p in parts if p)
+def segments(*parts: tuple[str, str]) -> tuple[tuple[str, str], ...]:
+    """Métadonnées d'une ligne, chacune avec son rôle, les vides retirées : c'est du rôle que le
+    menu tire la place de chaque segment et la couleur du délai."""
+    return tuple((role, text) for role, text in parts if text)

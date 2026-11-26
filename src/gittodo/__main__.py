@@ -80,7 +80,8 @@ def dump(argv: list[str]) -> int:
             pill = f"[{item.weight}] " if item.weight else "[ ] "
             chips = "  ".join(f"{name}{' ' + label if label else ''}" for name, label, *_ in item.chips)
             chips = f"shield:{item.guarded}  {chips}" if item.guarded else chips
-            print(f"    {pill}{item.title}\n      {item.detail}\n      {chips}\n      {item.url}")
+            detail = " · ".join(text for _, text in item.detail)
+            print(f"    {pill}{item.title}\n      {detail}\n      {chips}\n      {item.url}")
     return 0
 
 

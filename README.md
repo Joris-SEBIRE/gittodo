@@ -145,6 +145,15 @@ pour elle.
   commenté par exemple.
 - Le délai « depuis X » prend la couleur de la pastille de la ligne, et reste gris quand la ligne
   ne compte rien.
+- Titre, métadonnées et trajet s'ajustent à une même largeur, mesurée en points. Dans les
+  métadonnées, le dépôt, numéro de PR compris, et le délai passent toujours entiers. Les autres
+  segments ont chacun un plancher et un plafond, et un ordre d'importance : la personne, l'état
+  d'une branche, l'acteur d'une clôture, puis le texte libre des autres lignes (pannes, variantes
+  ⌥ et ⌘). Un segment ne s'affiche que s'il a la place de son plancher, ou de tout son texte s'il est
+  plus court. Les plus importants grandissent d'abord jusqu'à leur plafond, et la place qui reste
+  encore va à ceux que leur plafond a coupés. L'acteur d'une clôture, que la pastille d'état dit
+  déjà, ne vient qu'en complément : il n'entre que dans la place que les autres laissent une fois
+  servis, sans jamais les rogner.
 - Le bouclier jaune, devant le nom de la branche, marque une PR, ouverte ou clôturée, soumise à la
   review d'un code owner : une règle de la branche visée l'exige, et la PR touche un fichier que
   CODEOWNERS attribue. Plein tant qu'un fichier possédé n'a l'approbation d'aucun de ses

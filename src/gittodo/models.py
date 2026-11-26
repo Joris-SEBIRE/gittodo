@@ -280,7 +280,8 @@ class Item:
     id: str
     kind: Kind
     title: str
-    detail: str
+    # Métadonnées en (rôle, texte) ; les rôles et la place de chacun sont dans `app.SEGMENTS`.
+    detail: tuple[tuple[str, str], ...]
     url: str
     at: datetime
     fingerprint: str

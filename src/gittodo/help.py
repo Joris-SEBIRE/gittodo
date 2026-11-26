@@ -274,7 +274,12 @@ Photo de la personne concernée, ou l'icône de la section à défaut, surmonté
 notifications. Toutes les vignettes font la même largeur, sinon les titres ne s'aligneraient \
 plus d'une ligne à l'autre. Puis le titre de la PR. Puis des métadonnées constantes : dépôt et \
 numéro, **qui est sur la photo et ce qu'il a fait**, délai, pastilles d'état. Puis \
-`headRefName → baseRefName`, qui révèle les PR empilées.
+`headRefName → baseRefName`, qui révèle les PR empilées. Les trois lignes s'ajustent à la même \
+largeur. Dans les métadonnées, le dépôt, numéro de PR compris, et le délai passent entiers. Les \
+autres ne s'affichent que s'ils ont la place de leur plancher, ou de tout leur texte s'il est \
+plus court, puis grandissent par ordre d'importance — personne, état de la branche, acteur de la \
+clôture — jusqu'à leur plafond, et au-delà s'il reste de la place. L'acteur de la clôture ne \
+vient qu'en complément, dans la place que les autres laissent, sans les rogner.
 
 Le visage n'est pas toujours celui de l'auteur, et la ligne le nomme toujours de la même façon : \
 ce qui a été fait, puis par qui. « créée par » quand c'est l'auteur, y compris quand c'est toi ; \

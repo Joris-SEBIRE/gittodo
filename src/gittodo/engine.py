@@ -16,7 +16,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 from .config import Config
-from .formatting import join, short_repo, since
+from .formatting import segments, short_repo, since
 from .models import GROUPS, ORDER, Closure, Comment, Item, Kind, PullRequest, parse_ts
 
 CI_BROKEN = {"FAILURE", "ERROR"}
@@ -328,7 +328,12 @@ def _item(
         id=f"{kind.value}:{key}",
         kind=kind,
         title=pr.title,
-        detail=join(short_repo(pr.slug), by or f"créée par @{pr.author}", since(at), note),
+        detail=segments(
+            ("key", short_repo(pr.slug)),
+            ("who", by or f"créée par @{pr.author}"),
+            ("delay", since(at)),
+            ("note", note),
+        ),
         url=url or pr.url,
         at=at,
         fingerprint=f"{key}:{at.isoformat()}",
@@ -647,10 +652,10 @@ def _mention_items(notifications: list[dict], known_urls: set[str], me: str) -> 
                 id=f"{Kind.MENTION.value}:{note.get('id')}",
                 kind=Kind.MENTION,
                 title=subject.get("title") or "(sans titre)",
-                detail=join(
-                    short_repo(repo) + (f"#{number}" if number else ""),
-                    f"créée par @{author}" if author else "",
-                    since(at),
+                detail=segments(
+                    ("key", short_repo(repo) + (f"#{number}" if number else "")),
+                    ("who", f"créée par @{author}" if author else ""),
+                    ("delay", since(at)),
                 ),
                 avatar=extra.get("avatar") or "",
                 url=url,
@@ -689,11 +694,11 @@ def branch_items(branches: list, portraits: dict[str, str] | None = None, me: st
                 id=f"{kind.value}:{branch.key}",
                 kind=kind,
                 title=branch.name,
-                detail=join(
-                    short_repo(branch.repo),
-                    f"poussée par @{branch.author}" if branch.author else f"poussée par @{me}",
-                    since(branch.at),
-                    branch.note,
+                detail=segments(
+                    ("key", short_repo(branch.repo)),
+                    ("who", f"poussée par @{branch.author}" if branch.author else f"poussée par @{me}"),
+                    ("delay", since(branch.at)),
+                    ("note", branch.note),
                 ),
                 avatar=portraits.get(branch.author or me) or portraits.get(me, ""),
                 url=branch.delete_url if branch.obsolete else branch.url,
@@ -762,7 +767,7 @@ def closed_items(closures: list[Closure], me: str, cfg: Config) -> list[Item]:
         demandes = [i for i in _messages(pr, me, ignored, acks) if i.kind is not Kind.WAITING_REPLY]
         for item in demandes:
             actions.append(
-                replace(item, closed=True, detail=join(item.detail, par))
+                replace(item, closed=True, detail=item.detail + segments(("closure", par)))
             )
         if any(item.kind is not Kind.RESOLVED_THREADS for item in demandes):
             # Une PR ne paraît qu'une fois, dans la section la plus forte : la ligne d'action dit
